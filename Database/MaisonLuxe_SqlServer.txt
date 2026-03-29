@@ -1,0 +1,18 @@
+MaisonLuxe — SQL Server
+=======================
+
+Ứng dụng ASP.NET Core dùng Entity Framework Core: khi chạy lần đầu, `EnsureCreated()` tạo database và `DbInitializer.Seed()` nạp dữ liệu mẫu.
+
+Chuỗi kết nối: chỉnh trong MaisonLuxe.Web/appsettings.json → ConnectionStrings:DefaultConnection
+
+Ví dụ SQL Server (Windows Authentication):
+  Server=localhost\\SQLEXPRESS;Database=MaisonLuxeDb;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True
+
+Ví dụ SQL Server (user/pass):
+  Server=.;Database=MaisonLuxeDb;User Id=sa;Password=***;TrustServerCertificate=True;MultipleActiveResultSets=true
+
+Tài khoản mẫu sau khi seed:
+  Admin: admin@maisonluxe.vn / admin123
+  Khách: khach@email.com / 123456
+
+Bảng chính (EF tự tạo): Categories, Products, Users, Orders, OrderLines, WishlistItems.

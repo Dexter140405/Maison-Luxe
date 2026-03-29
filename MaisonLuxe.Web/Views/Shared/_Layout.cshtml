@@ -1,0 +1,96 @@
+@inject MaisonLuxeSettings Luxe
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — @Luxe.SiteName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="lux-body">
+    <header class="border-bottom border-gold-soft">
+        <nav class="navbar navbar-expand-lg navbar-dark lux-nav">
+            <div class="container py-2">
+                <a class="navbar-brand lux-brand" asp-controller="Home" asp-action="Index">@Luxe.SiteName.ToUpperInvariant()</a>
+                <button class="navbar-toggler lux-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#luxNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="luxNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link lux-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link lux-link" asp-controller="Home" asp-action="About">Giới thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link lux-link" asp-controller="Product" asp-action="Index">Sản phẩm</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link lux-link" asp-controller="Wishlist" asp-action="Index">Yêu thích</a></li>
+                        }
+                        <li class="nav-item"><a class="nav-link lux-link" asp-controller="Cart" asp-action="Index">Giỏ hàng</a></li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item"><a class="nav-link lux-link" asp-controller="Orders" asp-action="Index">Đơn hàng</a></li>
+                            <li class="nav-item"><a class="nav-link lux-link" asp-controller="Account" asp-action="Profile">Hồ sơ</a></li>
+                            @if (User.FindFirst("IsAdmin")?.Value == "true")
+                            {
+                                <li class="nav-item"><a class="nav-link lux-link text-gold" asp-controller="Admin" asp-action="Dashboard">Quản trị</a></li>
+                            }
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-link nav-link lux-link border-0 p-0">Đăng xuất</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item"><a class="nav-link lux-link" asp-controller="Account" asp-action="Login">Đăng nhập</a></li>
+                            <li class="nav-item"><a class="btn lux-btn-outline ms-lg-2" asp-controller="Account" asp-action="Register">Đăng ký</a></li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="container mt-3"><div class="alert lux-alert">@TempData["Error"]</div></div>
+    }
+    @if (TempData["Msg"] != null)
+    {
+        <div class="container mt-3"><div class="alert lux-alert border-gold-soft">@TempData["Msg"]</div></div>
+    }
+
+    <main class="container body-content py-4 py-lg-5">
+        @RenderBody()
+    </main>
+
+    <footer class="lux-footer mt-5 border-top border-gold-soft">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h5 class="lux-serif text-gold mb-3">@Luxe.SiteName</h5>
+                    <p class="lux-muted small mb-0">@Luxe.Tagline — thời trang cao cấp, tinh thần cổ điển châu Âu.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="lux-serif text-uppercase letter-spacing mb-3">Liên hệ</h6>
+                    <p class="lux-muted small mb-0">8282 Sư Vạn Hạnh<br />TP. Hồ Chí Minh</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="lux-serif text-uppercase letter-spacing mb-3">Design Patterns</h6>
+                    <p class="lux-muted small mb-0">Singleton, Template Method, Iterator, Facade, Prototype, Proxy </p>
+                </div>
+            </div>
+            <p class="text-center lux-muted small mt-5 mb-0">&copy; @DateTime.Now.Year @Luxe.SiteName</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

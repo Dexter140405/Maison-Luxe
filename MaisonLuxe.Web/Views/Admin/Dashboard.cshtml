@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<h1 class="lux-serif text-gold text-uppercase letter-spacing mb-4">Trang tổng quan</h1>
+<p class="lux-muted">@ViewBag.ProxyNote</p>
+<div class="mt-4">
+    @Html.Raw(ViewBag.ReportHtml)
+</div>

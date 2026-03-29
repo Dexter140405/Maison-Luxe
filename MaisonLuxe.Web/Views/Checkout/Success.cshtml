@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<section class="lux-hero">
+    <h1 class="lux-serif text-gold">Cảm ơn quý khách</h1>
+    <div class="lux-divider"></div>
+    <p class="lux-muted">Đơn hàng của bạn đã được ghi nhận.</p>
+    @if (ViewBag.OrderCode != null)
+    {
+        <p class="lux-price">Mã đơn: @ViewBag.OrderCode</p>
+    }
+    <a class="btn lux-btn mt-3" asp-controller="Orders" asp-action="Index">Xem đơn đã đặt</a>
+</section>

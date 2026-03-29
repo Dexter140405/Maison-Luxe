@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Thống kê doanh thu";
+}
+<style>
+    .lux-table tbody td {
+        color: #ffffff !important; /* Ép chữ luôn là màu trắng */
+        opacity: 1 !important; /* Loại bỏ độ trong suốt nếu có */
+        border-color: rgba(212, 175, 55, 0.2); /* Viền vàng mờ cho sang trọng */
+    }
+    
+    .fw-medium {
+        font-weight: 500;
+    }
+</style>
+<h1 class="lux-serif text-gold text-uppercase letter-spacing mb-4">Thống kê doanh thu</h1>
+<div>
+    @Html.Raw(ViewBag.ReportHtml)
+</div>

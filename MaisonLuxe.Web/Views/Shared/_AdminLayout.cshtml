@@ -1,0 +1,52 @@
+@inject MaisonLuxeSettings Luxe
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Quản trị @Luxe.SiteName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="lux-body lux-admin-wrap">
+    <div class="border-bottom border-gold-soft py-3">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <a class="lux-link text-decoration-none" asp-controller="Home" asp-action="Index">← Về cửa hàng</a>
+            <span class="lux-muted small">@User.Identity?.Name</span>
+        </div>
+    </div>
+    <div class="container py-4">
+        <div class="row g-4">
+            <aside class="col-lg-3">
+                <nav class="p-4 border border-gold-soft bg-lux-panel">
+                    <h6 class="lux-serif text-gold text-uppercase letter-spacing mb-4 small">Bảng điều khiển</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a class="lux-admin-link d-block py-2" asp-controller="Admin" asp-action="Dashboard">Tổng quan</a></li>
+                        <li class="mb-2"><a class="lux-admin-link d-block py-2" asp-controller="Admin" asp-action="Revenue">Thống kê doanh thu</a></li>
+                        <li class="mb-2"><a class="lux-admin-link d-block py-2" asp-controller="Admin" asp-action="Products">Sản phẩm</a></li>
+                        <li class="mb-2"><a class="lux-admin-link d-block py-2" asp-controller="Admin" asp-action="Orders">Đơn hàng</a></li>
+                        <li class="mb-2"><a class="lux-admin-link d-block py-2" asp-controller="Admin" asp-action="Accounts">Tài khoản</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            <div class="col-lg-9">
+                @if (TempData["Msg"] != null)
+                {
+                    <div class="alert lux-alert border-gold-soft mb-4">@TempData["Msg"]</div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert lux-alert mb-4">@TempData["Error"]</div>
+                }
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,37 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row g-5">
+    <div class="col-lg-6">
+        <img src="@Model.ImageUrl" alt="@Model.Name" class="w-100 lux-product-detail-img" style="max-height: 520px; object-fit: cover;" />
+    </div>
+    <div class="col-lg-6">
+        <p class="lux-muted small text-uppercase">@Model.Category?.Name</p>
+        <h1 class="lux-serif">@Model.Name</h1>
+        <div class="lux-divider my-4" style="margin-left: 0;"></div>
+        <p class="lux-price h4">@Model.Price.ToString("N0") ₫</p>
+        <p class="lux-muted">@Model.Description</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <input type="hidden" name="qty" value="1" />
+                    <button type="submit" class="btn lux-btn">Thêm vào giỏ</button>
+                </form>
+                <form asp-controller="Wishlist" asp-action="Toggle" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <button type="submit" class="btn lux-btn-outline">Yêu thích</button>
+                </form>
+            }
+            else
+            {
+                <a class="btn lux-btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Đăng nhập để mua</a>
+            }
+        </div>
+    </div>
+</div>

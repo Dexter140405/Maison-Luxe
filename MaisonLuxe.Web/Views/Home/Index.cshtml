@@ -1,0 +1,37 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="lux-hero">
+    <p class="lux-serif text-gold small letter-spacing mb-2">Heritage · Luxury & Classic</p>
+    <h1>Elegance<br />không thời hạn</h1>
+    <div class="lux-divider"></div>
+    <p class="lux-muted lead mx-auto" style="max-width: 36rem; font-style: italic;">Chất liệu chọn lọc, đường cắt cổ điển và chi tiết tinh tế cho phong cách sang trọng tối giản.</p>
+    <a class="btn lux-btn mt-4" asp-controller="Product" asp-action="Index">Khám phá bộ sưu tập</a>
+</section>
+
+<section class="mt-5 pt-4 border-top border-gold-soft">
+    <h2 class="lux-serif text-center text-uppercase letter-spacing mb-5">Nổi bật</h2>
+    <div class="row g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4">
+                <article class="lux-card-product h-100 d-flex flex-column">
+                    <a asp-controller="Product" asp-action="Details" asp-route-id="@p.Slug">
+                        <img src="@p.ImageUrl" alt="@p.Name" />
+                    </a>
+                    <div class="p-4 flex-grow-1 d-flex flex-column">
+                        <span class="lux-muted small text-uppercase">@p.Category?.Name</span>
+                        <h3 class="lux-serif h5 mt-2 mb-2">
+                            <a class="text-decoration-none text-white" asp-controller="Product" asp-action="Details" asp-route-id="@p.Slug">@p.Name</a>
+                        </h3>
+                        <p class="lux-muted small flex-grow-1">@(p.Description.Length > 90 ? p.Description[..90] + "…" : p.Description)</p>
+                        <p class="lux-price mb-3">@p.Price.ToString("N0") ₫</p>
+                        <a class="btn lux-btn-outline btn-sm align-self-start" asp-controller="Product" asp-action="Details" asp-route-id="@p.Slug">Chi tiết</a>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>

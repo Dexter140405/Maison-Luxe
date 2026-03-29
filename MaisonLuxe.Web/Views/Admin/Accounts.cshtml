@@ -1,0 +1,39 @@
+@model IReadOnlyList<AppUser>
+@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+<style>
+    .lux-table tbody td {
+        color: #ffffff !important; /* Ép chữ luôn là màu trắng */
+        opacity: 1 !important; /* Loại bỏ độ trong suốt nếu có */
+        border-color: rgba(212, 175, 55, 0.2); /* Viền vàng mờ cho sang trọng */
+    }
+    
+    .fw-medium {
+        font-weight: 500;
+    }
+</style>
+<h1 class="lux-serif text-gold text-uppercase letter-spacing mb-4">Quản lý tài khoản (khách)</h1>
+
+<div class="table-responsive">
+    <table class="table lux-table">
+        <thead><tr><th class="text-gold">ID</th><th class="text-gold">Email</th><th class="text-gold">Họ tên</th><th class="text-gold"></th></tr></thead>
+        <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                    <td>@u.Id</td>
+                    <td>@u.Email</td>
+                    <td>@u.FullName</td>
+                <td>
+                    <form asp-action="AccountDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa tài khoản? Chỉ thực hiện được nếu khách chưa có đơn hàng.');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <button type="submit" class="btn btn-link text-danger small p-0">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

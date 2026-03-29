@@ -1,0 +1,57 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<h1 class="lux-serif text-gold text-uppercase letter-spacing mb-4">Quản lý sản phẩm</h1>
+
+<p>
+    <a class="btn lux-btn btn-sm" asp-action="ProductCreate">Thêm sản phẩm</a>
+</p>
+
+<div class="table-responsive mt-3">
+    <table class="table lux-table">
+        <thead>
+            <tr>
+                <th class="text-gold">ID</th>
+                <th class="text-gold">Tên</th>
+                <th class="text-gold">Danh mục</th>
+                <th class="text-gold">Giá</th>
+                <th class="text-gold">Nổi bật</th>
+                <th class="text-gold"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr class="text-white">
+                    <td>@p.Id</td>
+                    <td class="fw-bold">@p.Name</td>
+                    <td>@p.Category?.Name</td>
+                    <td class="text-gold fw-bold">@p.Price.ToString("N0") ₫</td>
+                    <td>
+                        @if (p.IsFeatured)
+                        {
+                            <span class="text-gold border border-gold px-2 py-1 small">Nổi bật</span>
+                        }
+                    </td>
+                    <td class="text-nowrap">
+                        <a class="lux-link small fw-bold" asp-action="ProductEdit" asp-route-id="@p.Id">Sửa</a>
+                    
+                        <form asp-action="ProductDuplicate" method="post" class="d-inline mx-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button type="submit" class="btn btn-link lux-link small p-0 align-baseline text-decoration-none fw-bold">Nhân bản</button>
+                        </form>
+
+                        <form asp-action="ProductDelete" method="post" class="d-inline" onsubmit="return confirm('Xóa sản phẩm?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.Id" />
+                            <button type="submit" class="btn btn-link text-danger small p-0 align-baseline text-decoration-none fw-bold">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

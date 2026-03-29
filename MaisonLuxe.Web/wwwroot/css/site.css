@@ -1,0 +1,208 @@
+/* Maison Luxe — Luxury & Classic */
+:root {
+    --lux-bg: #0f1419;
+    --lux-bg-elevated: #151c24;
+    --lux-gold: #c9a962;
+    --lux-ivory: #f4f1e8;
+    --lux-muted: #9aa4b2;
+    --lux-border: rgba(201, 169, 98, 0.35);
+}
+
+.lux-body {
+    background: linear-gradient(165deg, var(--lux-bg) 0%, #0a0e12 45%, #121a22 100%);
+    color: var(--lux-ivory);
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.125rem;
+}
+
+.lux-serif { font-family: 'Cinzel', serif; }
+
+.lux-brand {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    font-size: 0.95rem !important;
+    color: var(--lux-ivory) !important;
+}
+
+.lux-nav { background: transparent !important; }
+
+.lux-link {
+    color: var(--lux-ivory) !important;
+    letter-spacing: 0.08em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    opacity: 0.88;
+    text-decoration: none;
+}
+
+.lux-link:hover { color: var(--lux-gold) !important; opacity: 1; }
+
+.lux-toggler { border-color: var(--lux-border) !important; }
+.navbar-toggler-icon { filter: invert(0.9); }
+
+.text-gold { color: var(--lux-gold) !important; }
+.border-gold-soft { border-color: var(--lux-border) !important; }
+
+.lux-btn {
+    background: var(--lux-gold);
+    color: var(--lux-bg) !important;
+    border: none;
+    border-radius: 0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    padding: 0.65rem 1.5rem;
+}
+
+.lux-btn:hover { filter: brightness(1.08); }
+
+.lux-btn-outline {
+    border: 1px solid var(--lux-gold);
+    color: var(--lux-gold) !important;
+    background: transparent;
+    border-radius: 0;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    padding: 0.5rem 1.1rem;
+    text-decoration: none;
+}
+
+.lux-btn-outline:hover { background: rgba(201, 169, 98, 0.12); color: var(--lux-gold) !important; }
+
+.body-content { max-width: 1200px; }
+
+.lux-hero {
+    text-align: center;
+    padding: 3rem 0 4rem;
+}
+
+.lux-hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.35;
+}
+
+.lux-divider {
+    width: 4rem;
+    height: 1px;
+    background: var(--lux-gold);
+    margin: 2rem auto;
+    opacity: 0.7;
+}
+
+.lux-card-product {
+    background: var(--lux-bg-elevated);
+    border: 1px solid var(--lux-border);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.25s;
+}
+
+.lux-card-product:hover {
+    border-color: rgba(201, 169, 98, 0.55);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.lux-card-product img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.lux-price {
+    font-family: 'Cinzel', serif;
+    color: var(--lux-gold);
+}
+
+.lux-muted { color: var(--lux-muted) !important; }
+.letter-spacing { letter-spacing: 0.25em; }
+
+.lux-footer { background: #0a0d11; }
+
+.lux-alert {
+    border-radius: 0;
+    background: var(--lux-bg-elevated);
+    color: var(--lux-ivory);
+    border: 1px solid var(--lux-border);
+}
+
+.lux-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--lux-ivory);
+    border-color: var(--lux-border);
+}
+
+.lux-table th, .lux-table td { border-color: var(--lux-border); vertical-align: middle; }
+
+.form-control, .form-select {
+    background-color: var(--lux-bg-elevated);
+    border: 1px solid var(--lux-border);
+    border-radius: 0;
+    color: var(--lux-ivory);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--lux-bg-elevated);
+    border-color: var(--lux-gold);
+    color: var(--lux-ivory);
+    box-shadow: 0 0 0 1px rgba(201, 169, 98, 0.25);
+}
+
+label, .form-label { color: var(--lux-muted); }
+
+.text-danger { color: #e8a598 !important; }
+
+.bg-lux-panel { background: rgba(21, 28, 36, 0.65); }
+
+.lux-admin-link {
+    color: var(--lux-ivory);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid transparent;
+}
+
+.lux-admin-link:hover { color: var(--lux-gold); border-bottom-color: var(--lux-border); }
+
+.report-block .report-title {
+    font-family: 'Cinzel', serif;
+    color: var(--lux-gold);
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+}
+
+.report-block .report-footer {
+    font-size: 0.85rem;
+    color: var(--lux-muted);
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+.lux-list strong { color: var(--lux-gold); font-family: 'Cinzel', serif; }
+
+.lux-pill {
+    display: inline-block;
+    border: 1px solid var(--lux-border);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Cinzel', serif;
+    color: var(--lux-gold);
+    margin: 0.2rem;
+    text-decoration: none;
+}
+
+.lux-pill:hover { background: rgba(201, 169, 98, 0.12); color: var(--lux-gold); }
+.lux-pill.active { background: var(--lux-gold); color: var(--lux-bg); border-color: var(--lux-gold); }
+
+.lux-admin-wrap { min-height: 100vh; }
+
+html .btn:focus, html .btn:active:focus, html .btn-link:focus {
+    box-shadow: 0 0 0 0.15rem rgba(201, 169, 98, 0.25);
+}

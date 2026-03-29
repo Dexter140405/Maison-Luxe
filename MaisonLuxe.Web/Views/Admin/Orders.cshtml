@@ -1,0 +1,73 @@
+@model IReadOnlyList<Order>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var statuses = new[] { "Chờ xác nhận", "Đang xử lý", "Đã giao", "Hoàn tất", "Đã hủy" };
+}
+
+<h1 class="lux-serif text-gold text-uppercase letter-spacing mb-4">Quản lý đơn hàng</h1>
+<style>
+    .lux-table tbody td {
+        color: #ffffff !important; /* Ép chữ luôn là màu trắng */
+        opacity: 1 !important; /* Loại bỏ độ trong suốt nếu có */
+        border-color: rgba(212, 175, 55, 0.2); /* Viền vàng mờ cho sang trọng */
+    }
+    
+    .fw-medium {
+        font-weight: 500;
+    }
+</style>
+<div class="table-responsive">
+    <table class="table lux-table">
+        <thead>
+            <tr>
+                <th class="text-gold">Mã</th>
+                <th class="text-gold">Khách</th>
+                <th class="text-gold">Ngày</th>
+                <th class="text-gold">Tổng</th>
+                <th class="text-gold">Trạng thái</th>
+                <th class="text-gold">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td class="fw-bold">#@o.OrderCode</td>
+                    <td>
+                        <div class="small text-white">@o.User?.Email</div>
+                    </td>
+                    <td class="small text-nowrap">@o.PlacedAtUtc.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="text-gold fw-bold">@o.Total.ToString("N0") ₫</td>
+                    <td>
+                        @* Hiển thị trạng thái có màu sắc để dễ phân biệt *@
+                        <span class="badge @(o.Status == "Đã hủy" ? "bg-danger" : o.Status == "Hoàn tất" ? "bg-success" : "bg-secondary") small">
+                            @o.Status
+                        </span>
+                    </td>
+                    <td>
+                        <form asp-action="OrderStatus" method="post" class="d-flex gap-2 flex-wrap">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@o.Id" />
+                        
+                            @* Thêm lux-input-sm để đồng bộ giao diện *@
+                            <select name="status" class="form-select form-select-sm bg-dark text-white border-gold" style="max-width: 10rem;">
+                                @foreach (var s in statuses)
+                                {
+                                    if (o.Status == s)
+                                    {
+                                        <option value="@s" selected="selected">@s</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@s">@s</option>
+                                    }
+                                }
+                            </select>
+                            <button type="submit" class="btn lux-btn-outline btn-sm fw-bold">Cập nhật</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
